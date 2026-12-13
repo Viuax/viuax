@@ -26,6 +26,7 @@
 
 ## ⛩️ 技術 · Tech stack
 
+
 <p align="center">
 <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,supabase,nodejs,git,github,vercel,python,cpp&theme=dark&perline=12" alt="TypeScript, JavaScript, React, Next.js, Tailwind, Supabase, Node.js, Git, GitHub, Vercel, Python, C++" />
 </p>
