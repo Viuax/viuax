@@ -1,0 +1,32 @@
+name: Light the lanterns
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 03:17 in Ulaanbaatar
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/lanterns.yml", "scripts/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  light:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw this year's lanterns
+        run: node scripts/lanterns.mjs "$GITHUB_REPOSITORY_OWNER" assets/lanterns.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit only if a day changed
+        run: |
+          git diff --quiet -- assets/lanterns.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Light today's lantern" -- assets/lanterns.svg
+          git push
